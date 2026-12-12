@@ -1,0 +1,190 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fff0f3 0%, #ffe5ec 100%);
+  color: #4a353b;
+  text-align: center;
+  padding-bottom: 60px;
+}
+
+/* Botón de música */
+.music-player {
+  position: sticky;
+  top: 15px;
+  z-index: 100;
+  margin-top: 15px;
+}
+
+#musicBtn, .btn-primary {
+  background-color: #ff758f;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 117, 143, 0.4);
+  transition: transform 0.2s, background 0.3s;
+}
+
+#musicBtn:hover, .btn-primary:hover {
+  background-color: #ff4d6d;
+  transform: scale(1.05);
+}
+
+/* Encabezado */
+header {
+  padding: 40px 20px 20px;
+}
+
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.2rem;
+  color: #c9184a;
+  margin-bottom: 10px;
+}
+
+section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.3rem;
+  color: #c9184a;
+  margin-bottom: 25px;
+}
+
+/* Cartita desplegable */
+.envelope {
+  background: #ffb3c1;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto 20px;
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.letter {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0 20px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.7s ease, padding 0.7s ease, opacity 0.5s ease;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.letter.open {
+  max-height: 2900px;
+  padding: 25px 20px;
+  opacity: 1;
+}
+
+.letter h3 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: #c9184a;
+  margin-bottom: 10px;
+}
+
+/* Tarjetas que dan vuelta */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.flip-card {
+  background-color: transparent;
+  height: 180px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.flip-card-front {
+  background: white;
+  color: #c9184a;
+  font-weight: 600;
+  font-size: 1.2rem;
+  border: 2px solid #ffb3c1;
+}
+
+.flip-card-back {
+  background: #ff758f;
+  color: white;
+  transform: rotateY(180deg);
+  font-size: 0.95rem;
+}
+
+/* Galería estilo Polaroid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.photo-card {
+  background: white;
+  padding: 12px 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px) rotate(1deg);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.photo-card p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  color: #590d22;
+}
